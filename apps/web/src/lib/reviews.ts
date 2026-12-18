@@ -79,7 +79,9 @@ export function hasFullReviews(handle: string): boolean {
  */
 export function latestReviews(limit = 8): Review[] {
   const all = Object.entries(data.products).flatMap(([handle, block]) =>
-    block.reviews.map((review) => ({
+    block.reviews
+      .filter((review) => Number(review.rating) >= 1 && Number(review.rating) <= 5 && Boolean(review.body?.trim()))
+      .map((review) => ({
       ...review,
       productHandle: handle,
       // badge sirf verified flag par — source me na ho to badge nahi

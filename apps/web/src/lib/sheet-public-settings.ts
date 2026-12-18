@@ -21,6 +21,7 @@ export type SheetPublicSettings = {
   upiId?: string;
   upiName?: string;
   announcement?: string;
+  instagramUrl?: string;
   freeShipping?: boolean;
   shippingFee?: number;
   maxQtyPerItem?: number;

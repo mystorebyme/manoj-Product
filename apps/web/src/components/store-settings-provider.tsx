@@ -20,6 +20,7 @@ import { fetchSheetPublicSettings } from "@/lib/sheet-public-settings";
  */
 export type PublicSettings = {
   announcement: string;
+  instagramUrl?: string;
   upiId: string;
   upiName: string;
   supportPhone: string;
@@ -39,12 +40,12 @@ export type PublicSettings = {
 };
 
 export const DEFAULT_PUBLIC_SETTINGS: PublicSettings = {
-  announcement: "",
+  announcement: "New Year Sale 2027 — up to 70% off + free shipping across India",
   upiId: "",
   upiName: "TRENDS YOUNIQUE",
-  supportPhone: "7740992663",
+  supportPhone: "",
   supportEmail: "care@trendsyounique.com",
-  whatsapp: "7740992663",
+  whatsapp: "",
   freeShipping: true,
   maxQtyPerItem: 10,
   maxQtyBulk: 30,

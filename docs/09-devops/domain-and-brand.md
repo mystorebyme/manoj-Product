@@ -33,7 +33,7 @@ domain) par base path khaali (`/`) hota hai; GitHub Pages project preview par
   - `apps/web/public/images/og-image.jpg` — social share card (1200×630)
   - Ek hi component: `apps/web/src/components/brand-lockup.tsx` (header, mobile menu, footer)
   - Admin: `apps/admin/public/invoice-logo.png` + `/brand-mark.png` + `trends-mark-*.png`
-- Phone / WhatsApp: `7740992663` (Settings sheet se override ho sakta hai:
+- Phone / WhatsApp: `unset` (Settings sheet se override ho sakta hai:
   `support_phone`, `whatsapp`).
 - UPI: **owner ki apni UPI id** — Sheet `Settings` ke `upi_id` / `upi_name`, ya `STORE_UPI_ID` env.
   Khaali ho to site par UPI card nahi khulta (koi placeholder VPA nahi dikhta).

@@ -12,8 +12,15 @@ import type { Product } from "@/types/catalog";
  * Static preview (GitHub Pages) par API nahi hota → server wali list hi rehti hai,
  * isliye kuch toota nahi dikhta.
  */
-export function BestSellersRail({ initial }: { initial: Product[] }) {
+export function BestSellersRail({
+  initial,
+  initiallyBasedOnOrders,
+}: {
+  initial: Product[];
+  initiallyBasedOnOrders: boolean;
+}) {
   const [products, setProducts] = useState<Product[]>(initial);
+  const [basedOnOrders, setBasedOnOrders] = useState(initiallyBasedOnOrders);
 
   useEffect(() => {
     let cancelled = false;
@@ -21,9 +28,12 @@ export function BestSellersRail({ initial }: { initial: Product[] }) {
       try {
         const response = await fetch("/api/best-sellers?limit=8", { cache: "no-store" });
         if (!response.ok) throw new Error(String(response.status));
-        const parsed = await readJson<{ products?: Product[] }>(response);
+        const parsed = await readJson<{ products?: Product[]; basedOnOrders?: number }>(response);
         const next = parsed.data?.products;
-        if (!cancelled && Array.isArray(next) && next.length) setProducts(next);
+        if (!cancelled && Array.isArray(next) && next.length) {
+          setProducts(next);
+          setBasedOnOrders((parsed.data?.basedOnOrders ?? 0) > 0);
+        }
       } catch {
         // offline/preview — server list hi dikhti rahegi
       }
@@ -39,10 +49,12 @@ export function BestSellersRail({ initial }: { initial: Product[] }) {
     <section className="container-liksha py-10 lg:py-14" data-testid="best-sellers">
       <div className="flex flex-col items-center text-center">
         <h2 className="font-display text-[26px] leading-tight font-medium tracking-[.03em] text-[#14100e] sm:text-[32px]">
-          Best sellers
+          {basedOnOrders ? "Best sellers" : "Featured picks"}
         </h2>
         <p className="mt-1 text-[11.5px] tracking-[.14em] text-[#a3948a] uppercase">
-          Sabse zyada order hone wale pieces — ranking har order ke saath update hoti hai
+          {basedOnOrders
+            ? "Ranked by recorded orders; refreshed as sales are saved"
+            : "A curated edit — not ranked by sales"}
         </p>
       </div>
       <div className="mt-7 grid grid-cols-2 gap-x-2.5 gap-y-7 sm:gap-x-5 lg:grid-cols-4">

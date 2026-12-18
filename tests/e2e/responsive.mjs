@@ -102,14 +102,12 @@ check("home 200", home.status === 200, `status ${home.status}`);
 
 const heroPicture = home.text.match(/data-testid="campaign-banner"[\s\S]{0,1400}?<\/picture>/)?.[0] ?? "";
 check("hero is a <picture> (only one file loads per device)", Boolean(heroPicture));
-check("hero: ≥1024px → desktop banner", /min-width:1024px[^>]*trends-younique-diwali-75-off-desktop\.webp/.test(heroPicture));
-check("hero: 768–1023px → tablet banner", /min-width:768px[^>]*trends-younique-diwali-75-off-tablet\.webp/.test(heroPicture));
-check("hero: <768px → mobile banner (default img)", /<img[^>]*trends-younique-diwali-75-off-mobile\.webp/.test(heroPicture));
+check("hero: ≥1024px → New Year Sale artwork", /media="\(min-width:1024px\)"[^>]*new-year-sale-2027-hero\.webp/.test(heroPicture));
+check("hero: 768–1023px → New Year Sale artwork", /media="\(min-width:768px\)"[^>]*new-year-sale-2027-hero\.webp/.test(heroPicture));
+check("hero: <768px → New Year Sale artwork (default img)", /<img[^>]*new-year-sale-2027-hero\.webp/.test(heroPicture));
 check(
-  "hero reserves space with width/height per breakpoint (no layout shift)",
-  /width="1920"[^>]*height="1081"/.test(heroPicture) &&
-    /width="1280"[^>]*height="960"/.test(heroPicture) &&
-    /width="1024"[^>]*height="1536"/.test(heroPicture),
+  "hero reserves the campaign artwork dimensions at each breakpoint (no layout shift)",
+  (heroPicture.match(/width="2304"[^>]*height="1728"/g) ?? []).length >= 3,
 );
 check("hero image loads eagerly (LCP) with high priority", /loading="eager"/.test(heroPicture) && /fetchPriority="high"/i.test(heroPicture));
 check("hero banner links to the sale collection", /href="\/collections\/sale"/.test(home.text));
@@ -148,7 +146,7 @@ check(
   "footer me koi instagram link nahi (owner ka handle abhi nahi hai)",
   !/instagram\.com/i.test(home.text),
 );
-check("footer whatsapp link is live", /href="https:\/\/wa\.me\/917740992663/.test(home.text));
+check("footer has no hardcoded WhatsApp number", !/href="https:\/\/wa\.me\/\d{10,}/.test(home.text));
 check("no dummy facebook/pinterest links", !home.text.includes("facebook.com") && !home.text.includes("pinterest.com"));
 
 /* 6. collections index (SHOP landing) ------------------------------------- */

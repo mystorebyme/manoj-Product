@@ -18,7 +18,7 @@ export const revalidate = 600;
 export const metadata: Metadata = {
   title: "Shop all collections — Anarkali, Lehenga, Printed Suit Sets",
   description:
-    "Browse every TRENDS YOUNIQUE edit: Anarkali suits, lehenga choli, printed suit sets, new arrivals and the Diwali sale — free shipping across India.",
+    "Browse every TRENDS YOUNIQUE edit: Anarkali suits, lehenga choli, printed suit sets, new arrivals and the New Year Sale 2027 — free shipping on prepaid orders across India.",
   alternates: { canonical: "/collections" },
 };
 
@@ -43,8 +43,8 @@ export default async function CollectionsIndexPage() {
           Every TRENDS YOUNIQUE edit
         </h1>
         <p className="mt-2 text-[12.5px] leading-relaxed text-[#6f6259]">
-          Hand-finished suits, lehengas and festive sets — {siteConfig.name}. Free shipping pan-India, easy
-          returns, 4–7 day delivery.
+          Shop suits, lehengas and festive sets from {siteConfig.name}. Free shipping on prepaid orders across India;
+          damaged or incorrectly shipped items can be reported within 7 days.
         </p>
       </div>
 

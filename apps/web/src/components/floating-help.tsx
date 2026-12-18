@@ -32,18 +32,20 @@ export function FloatingHelp() {
           </svg>
         </button>
       ) : null}
-      <a
-        href={`https://wa.me/91${whatsapp.replace(/\D/g, "").slice(-10)}`}
-        target="_blank"
-        rel="noreferrer"
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105"
-        aria-label="Chat on WhatsApp"
-      >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
-          <path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z" />
-          <path d="M9 9c.5 3 2.5 5 5.5 5.5" />
-        </svg>
-      </a>
+      {whatsapp ? (
+        <a
+          href={`https://wa.me/91${whatsapp.replace(/\D/g, "").slice(-10)}`}
+          target="_blank"
+          rel="noreferrer"
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105"
+          aria-label="Chat on WhatsApp"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+            <path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z" />
+            <path d="M9 9c.5 3 2.5 5 5.5 5.5" />
+          </svg>
+        </a>
+      ) : null}
     </div>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Home ka review ticker — **har 1 second** next review (owner ki requirement).
+ * Home ka review ticker — har review ko padhne ka waqt dekar rotate karta hai.
  *
  * Item list server se aata hai (Trustoo sync) + mount ke baad Google Sheet ke
  * **approved** reviews (`?action=reviews_all`) bhi jud jaate hain — isliye sheet
@@ -25,7 +25,7 @@ export type TickerReview = {
   date?: string;
 };
 
-const ROTATE_MS = 1000;
+const ROTATE_MS = 6000;
 
 function normalize(value: string): string {
   return String(value ?? "")
@@ -47,11 +47,11 @@ export function ReviewsTicker({ items }: { items: TickerReview[] }) {
       if (!alive.current || !reviews.length) return;
       setSheetItems(
         reviews
-          .filter((review) => review.body)
+          .filter((review) => review.body?.trim() && Number(review.rating) >= 1 && Number(review.rating) <= 5)
           .map((review, position) => ({
             id: `sheet-${position}`,
             author: review.name || "Customer",
-            rating: Number(review.rating) || 5,
+            rating: Number(review.rating),
             title: review.title || undefined,
             body: review.body,
             date: review.date,

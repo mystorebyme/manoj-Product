@@ -28,7 +28,7 @@ const supportLinks = [
 
 const menuLinks = [
   { label: "HOME", href: "/" },
-  { label: "TRENDS SIGNATURE", href: "/collections/best-seller" },
+  { label: "TRENDS SIGNATURE", href: "/collections/trends-signature" },
   { label: "ANARKALI SUIT", href: "/collections/party-wear-gown" },
   { label: "LEHENGA CHOLI", href: "/collections/lehnga-choli" },
   { label: "PRINTED SUIT SET", href: "/collections/printed-suit-set" },
@@ -45,7 +45,22 @@ const menuLinks = [
  */
 
 export function SiteFooter() {
-  const { whatsapp, supportPhone } = useStoreSettings();
+  const { whatsapp, supportPhone, instagramUrl } = useStoreSettings();
+  const instagramHref = (() => {
+    const value = instagramUrl?.trim() ?? "";
+    if (!value) return "";
+    const candidate = value.startsWith("@")
+      ? `https://instagram.com/${value.slice(1)}`
+      : /^https?:\/\//i.test(value)
+        ? value
+        : `https://instagram.com/${value.replace(/^\/+/, "")}`;
+    try {
+      const url = new URL(candidate);
+      return /(^|\.)instagram\.com$/i.test(url.hostname) ? url.toString() : "";
+    } catch {
+      return "";
+    }
+  })();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
 
@@ -80,9 +95,9 @@ export function SiteFooter() {
   }
 
   return (
-    <footer className="mt-16 bg-[#3a0f1b] text-white">
-      <div className="mx-auto max-w-[1400px] px-4 pt-12 pb-8 lg:px-6">
-        {/* logo — footer me bhi exactly centre (medallion frame ke saath) */}
+    <footer className="relative mt-16 overflow-hidden border-t border-[#b08a4a]/40 bg-[radial-gradient(ellipse_at_50%_0%,rgba(176,138,74,0.13),transparent_42%),linear-gradient(145deg,#260b13_0%,#35101d_55%,#210a12_100%)] text-white">
+      <div className="mx-auto max-w-[1400px] px-4 pt-12 pb-8 lg:px-8">
+        {/* Brand signature */}
         <div className="flex flex-col items-center text-center">
           <Link
             href="/"
@@ -111,45 +126,59 @@ export function SiteFooter() {
           <div>
             <h3 className="text-[11px] font-semibold tracking-[.22em] text-[#d9bb84] uppercase">Contact us</h3>
             <ul className="mt-4 space-y-2.5 text-[13.5px] text-[#ececec]">
-              <li className="flex items-start gap-2">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" className="mt-0.5 shrink-0" aria-hidden>
-                  <path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
-                </svg>
+              {whatsapp ? (
+                <li className="flex items-start gap-2">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" className="mt-0.5 shrink-0" aria-hidden>
+                    <path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+                  </svg>
+                  <a href={`https://wa.me/91${whatsapp.replace(/\D/g, "").slice(-10)}`} target="_blank" rel="noreferrer" className="transition hover:text-[#e1d256]">
+                    WhatsApp {whatsapp}
+                  </a>
+                </li>
+              ) : null}
+              {supportPhone ? (
+                <li className="flex items-start gap-2">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" className="mt-0.5 shrink-0" aria-hidden>
+                    <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .7-.2 1l-2.3 2.2Z" />
+                  </svg>
+                  <a href={`tel:${supportPhone.replace(/[^\d+]/g, "")}`} className="transition hover:text-[#e1d256]">{supportPhone}</a>
+                </li>
+              ) : null}
+            </ul>
+
+            {whatsapp || instagramHref ? <p className="mt-5 text-[15px] font-medium text-white">Connect with us</p> : null}
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              {whatsapp ? (
                 <a
                   href={`https://wa.me/91${whatsapp.replace(/\D/g, "").slice(-10)}`}
                   target="_blank"
-                  rel="noreferrer"
-                  className="transition hover:text-[#e1d256]"
+                  rel="noopener noreferrer"
+                  aria-label="Chat on WhatsApp"
+                  className="flex h-8 items-center gap-2 rounded-full border border-white/35 px-3 text-[12px] text-white transition hover:border-[#e1d256] hover:text-[#e1d256]"
                 >
-                  WhatsApp {whatsapp}
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+                    <path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z" />
+                    <path d="M9 9c.5 3 2.5 5 5.5 5.5" />
+                  </svg>
+                  WhatsApp
                 </a>
-              </li>
-              <li className="flex items-start gap-2">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" className="mt-0.5 shrink-0" aria-hidden>
-                  <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .7-.2 1l-2.3 2.2Z" />
-                </svg>
-                <a href={`tel:${supportPhone.replace(/[^\d+]/g, "")}`} className="transition hover:text-[#e1d256]">
-                  {supportPhone}
+              ) : null}
+              {instagramHref ? (
+                <a
+                  href={instagramHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow TRENDS YOUNIQUE on Instagram"
+                  className="flex h-8 items-center gap-2 rounded-full border border-white/35 px-3 text-[12px] text-white transition hover:border-[#e1d256] hover:text-[#e1d256]"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" />
+                  </svg>
+                  Instagram
                 </a>
-              </li>
-            </ul>
-
-            <p className="mt-5 text-[15px] font-medium text-white">Connect with us :</p>
-            <div className="mt-3 flex flex-wrap items-center gap-3">
-              {/* WhatsApp — customer isi par order/query bhejta hai */}
-              <a
-                href={`https://wa.me/91${whatsapp.replace(/\D/g, "").slice(-10)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Chat on WhatsApp"
-                className="flex h-8 items-center gap-2 rounded-full border border-white/35 px-3 text-[12px] text-white transition hover:border-[#e1d256] hover:text-[#e1d256]"
-              >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-                  <path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z" />
-                  <path d="M9 9c.5 3 2.5 5 5.5 5.5" />
-                </svg>
-                WhatsApp
-              </a>
+              ) : null}
             </div>
           </div>
 
@@ -212,16 +241,18 @@ export function SiteFooter() {
               {status === "error" ? (
                 <p className="mt-1.5 text-[11.5px] text-[#ffd6cf]">
                   Signup abhi save nahi hua.{" "}
-                  <a
-                    href={`https://wa.me/91${whatsapp.replace(/\D/g, "").slice(-10)}?text=${encodeURIComponent(
-                      `Hi TRENDS YOUNIQUE! Please add me to the sale list: ${email}`,
-                    )}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="underline"
-                  >
-                    WhatsApp par email bhejein
-                  </a>
+                  {whatsapp ? (
+                    <a
+                      href={`https://wa.me/91${whatsapp.replace(/\D/g, "").slice(-10)}?text=${encodeURIComponent(`Hi TRENDS YOUNIQUE! Please add me to the sale list: ${email}`)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline"
+                    >
+                      WhatsApp par email bhejein
+                    </a>
+                  ) : (
+                    <Link href="/pages/contact" className="underline">Contact us</Link>
+                  )}
                   .
                 </p>
               ) : null}
@@ -246,7 +277,7 @@ export function SiteFooter() {
       <div className="border-t border-white/20">
         <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-2 px-4 py-4 text-[11.5px] text-[#f3e2e2] sm:flex-row lg:px-6">
           <p>© {new Date().getFullYear()}, TRENDS YOUNIQUE. All rights reserved.</p>
-          <p className="text-[10.5px] tracking-[.1em] uppercase">Secure prepaid payments</p>
+          <p className="text-[10.5px] tracking-[.1em] uppercase">Jaipur, Rajasthan · India</p>
         </div>
       </div>
     </footer>

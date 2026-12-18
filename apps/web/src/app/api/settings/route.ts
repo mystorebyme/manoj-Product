@@ -15,6 +15,7 @@ async function handleGet() {
     {
       data: {
         announcement: settings.announcement,
+        instagramUrl: settings.instagramUrl,
         freeShipping: settings.freeShipping,
         upiId: settings.upiId,
         upiName: settings.upiName,

@@ -92,14 +92,16 @@ test("sheet settings parser handles Apps Script shapes", () => {
     ok: true,
     settings: {
       upi_id: "store@upi",
-      support_phone: "7740992663",
+      instagram_url: "@trendsyounique",
+      support_phone: "9000000000",
       support_email: "care@trendsyounique.com",
       announcement: "New drop live — free shipping across India",
       free_shipping: "yes",
     },
   });
   assert.equal(parsed?.upiId, "store@upi");
-  assert.equal(parsed?.supportPhone, "7740992663");
+  assert.equal(parsed?.instagramUrl, "@trendsyounique");
+  assert.equal(parsed?.supportPhone, "9000000000");
   assert.equal(parsed?.freeShipping, true);
   assert.equal(normaliseSheetSettings({ ok: false }), null);
   assert.equal(normaliseSheetSettings({ settings: {} }), null);
@@ -119,7 +121,7 @@ test("order sheet row carries payment + tracking details", () => {
       couponCode: null,
       items: [{ title: "Anarkali", size: "S [36]", quantity: 1 }],
       customerName: "Test Customer",
-      phone: "7740992663",
+      phone: "9000000000",
       email: "test@example.com",
       address: "12 MG Road",
       city: "Jaipur",
@@ -143,14 +145,14 @@ test("order sheet row carries payment + tracking details", () => {
   assert.equal(row["Tracking URL"], "https://track.example/1");
   assert.equal(row["Email"], "test@example.com");
   assert.equal(row["Address"], "12 MG Road");
-  assert.match(String(row["WhatsApp"]), /^https:\/\/wa\.me\/917740992663$/);
+  assert.match(String(row["WhatsApp"]), /^https:\/\/wa\.me\/919000000000$/);
 
   const payment = paymentSheetRow(
     {
       orderNumber: "LK-ABC123",
       status: "shipped",
       customerName: "Test Customer",
-      phone: "7740992663",
+      phone: "9000000000",
       total: 49_900,
       paymentStatus: "paid",
       payment: { reference: "412345678901", gateway: "manual-upi" },

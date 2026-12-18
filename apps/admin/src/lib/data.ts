@@ -283,9 +283,9 @@ const DEFAULT_SETTINGS: StoreSettings = {
   upiName: "TRENDS YOUNIQUE",
   // GSTIN owner admin settings / Google Sheet se daalta hai — koi banaya hua number nahi
   gstin: "",
-  supportPhone: "7740992663",
+  supportPhone: "",
   supportEmail: "care@trendsyounique.com",
-  whatsapp: "7740992663",
+  whatsapp: "",
   adminUrl: process.env.ADMIN_PANEL_URL ?? "",
   maxQtyPerItem: 10,
   maxQtyBulk: 30,

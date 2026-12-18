@@ -22,7 +22,7 @@ export const money = (paise: number) => `Rs. ${(paise / 100).toLocaleString("en-
 export function whatsappNumber(raw?: string | null): string {
   const digits = String(raw ?? siteConfig.whatsapp).replace(/\D/g, "");
   const last10 = digits.slice(-10);
-  return `91${last10}`;
+  return last10 ? `91${last10}` : "";
 }
 
 export const WHATSAPP_NUMBER = whatsappNumber(siteConfig.whatsapp);
@@ -41,7 +41,8 @@ export function productUrl(handle: string): string {
 }
 
 export function whatsappLink(message: string, phone = WHATSAPP_NUMBER): string {
-  return `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
+  const digits = phone.replace(/\D/g, "");
+  return digits ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : "#";
 }
 
 export type WhatsAppLine = {

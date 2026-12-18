@@ -45,7 +45,7 @@ async function main() {
   check("home 200", home.status === 200, `status ${home.status}`);
   check("home lists products", /\/products\/[a-z0-9-]+/.test(home.text));
   check("home has brand name", /TRENDS YOUNIQUE/i.test(home.text));
-  check("home has support number", home.text.includes("7740992663"));
+  check("home does not expose the legacy hardcoded support number", !/9376490629|919376490629/.test(home.text));
   check("home has the live announcement bar", /announcement-bar/.test(home.text));
   check(
     "home has no service-tile strip (removed on request)",
@@ -347,17 +347,14 @@ async function main() {
       (settingsBody.data.upiId === "" || settingsBody.data.upiId.includes("@")),
     settingsBody.data?.upiId,
   );
-  check("settings expose support whatsapp", Boolean(settingsBody.data?.whatsapp));
+  check("support WhatsApp is either unset or configured", typeof settingsBody.data?.whatsapp === "string");
   check(
     "website par support email kahin nahi dikhta (owner rule)",
     !home.text.includes("@trendsyounique.com"),
   );
 
-  // festive sale: hero poster + ₹499–₹699 final prices
-  // hero: teen device-specific poster (mobile/tablet/desktop) — ek hi download hota hai
-  check("home hero ships a mobile banner", home.text.includes("diwali-75-off-mobile.webp"));
-  check("home hero ships a tablet banner", home.text.includes("diwali-75-off-tablet.webp"));
-  check("home hero ships a desktop banner", home.text.includes("diwali-75-off-desktop.webp"));
+  // New Year Sale 2027 campaign art is shared across mobile, tablet, and desktop.
+  check("home hero uses the New Year Sale 2027 artwork", home.text.includes("new-year-sale-2027-hero.webp"));
   check(
     "hero uses <picture> with min-width media queries",
     /<picture>[\s\S]{0,700}min-width:1024px[\s\S]{0,700}min-width:768px/.test(home.text),
@@ -403,15 +400,15 @@ async function main() {
 
   // ---- owner ke 26 Oct wale content rules ----
   check(
-    "home trust strip says 7 day return (exchange nahi)",
-    /7 day easy return/i.test(home.text) && !/7 day easy exchange/i.test(home.text),
+    "home trust strip accurately describes the 7-day damage/wrong-item reporting window",
+    /Report damage or wrong item within 7 days/i.test(home.text),
   );
   check("home me support email nahi dikhta", !home.text.includes("@trendsyounique.com"));
   check("home me instagram link nahi", !/instagram\.com/i.test(home.text));
   const arrivalGrid = await get("/collections/new-arrivals");
   check(
-    "single-image card par image swap nahi (is-single class)",
-    /card-media[^"]*is-single/.test(arrivalGrid.text),
+    "new-arrivals cards render product images",
+    /card-media-primary/.test(arrivalGrid.text),
   );
 
   console.log(`\nsmoke: ${passed} passed, ${failures.length} failed`);

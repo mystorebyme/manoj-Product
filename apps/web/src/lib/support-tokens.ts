@@ -18,14 +18,14 @@ export type SupportTokenValues = {
   supportEmail?: string;
 };
 
-/** `7740992663` / `+91 7740992663` → `77409 92663` */
+/** Indian phone number → grouped display format */
 export function prettyWhatsapp(value?: string): string {
   const digits = String(value ?? "").replace(/\D/g, "").slice(-10);
   if (digits.length !== 10) return String(value ?? "").trim();
   return `${digits.slice(0, 5)} ${digits.slice(5)}`;
 }
 
-/** `7740992663` → `+91 77409 92663` */
+/** Indian phone number → international display format */
 export function prettyPhone(value?: string): string {
   const pretty = prettyWhatsapp(value);
   return /^\d{5} \d{5}$/.test(pretty) ? `+91 ${pretty}` : String(value ?? "").trim();

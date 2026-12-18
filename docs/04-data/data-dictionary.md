@@ -25,10 +25,10 @@
 | `codFee` | 5000 | order total |
 | `freeShipping` | true | shipping line |
 | `upiId` | trendsyounique@upi | manual fallback |
-| `supportPhone` | 7740992663 | header, order page |
+| `supportPhone` | unset | header, order page |
 | `supportEmail` | care@trendsyounique.com | contact |
 | `announcement` | "Free shipping on all orders" | top bar |
-| `whatsappNumber` | 917740992663 | CTAs |
+| `whatsappNumber` | 91unset | CTAs |
 
 ## Field-level PII
 

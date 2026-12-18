@@ -58,8 +58,7 @@ async function main() {
   check("wedding collection has products", /\/products\/[a-z0-9-]+/.test(wedding.text));
 
   const saree = await get("/collections/saree");
-  check("empty saree collection renders (not crash)", saree.status === 200, `status ${saree.status}`);
-  check("empty saree collection is noindex", /noindex/.test(saree.text));
+  check("saree collection is removed from the storefront", saree.status === 404, `status ${saree.status}`);
   const home = await get("/");
   check("saree is not in primary navigation", !/href="\/collections\/saree"/.test(home.text));
 
@@ -76,7 +75,7 @@ async function main() {
     "unknown order explains 'Order nahi mila'",
     /Order nahi mila/i.test(missingOrder.text) && /Try another number/i.test(missingOrder.text),
   );
-  check("not-found order offers WhatsApp support", /wa\.me\/917740992663/.test(missingOrder.text));
+  check("not-found order has no hardcoded WhatsApp number", !/wa\.me\/\d{10,}/.test(missingOrder.text));
 
   /* ── 3. reviews: no fake sample data ────────────────────────────────── */
   const catalog = JSON.parse((await get("/api/products?limit=48&sort=price-low")).text);
@@ -144,7 +143,7 @@ async function main() {
   check("server refuses COD (prepaid only)", cod.status === 400, `status ${cod.status}`);
 
   /* ── 6. truthful sale + brand copy ──────────────────────────────────── */
-  check("home announces the live campaign discount (75% off)", /75% off/i.test(home.text));
+  check("home announces the live New Year Sale discount (up to 70% off)", /up to 70% off/i.test(home.text));
   check("no 'Flat 70% OFF' claim in storefront copy", !/Flat 70%\s*Off/i.test(home.text));
   check("footer spelling fixed", /CUSTOMER SUPPORT/.test(home.text) && !/CUSTMORE/.test(home.text));
   check("best sellers section is on the home page", home.text.includes('data-testid="best-sellers"'));

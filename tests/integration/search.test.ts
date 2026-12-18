@@ -57,6 +57,6 @@ test("catalogue meta reports the live store", () => {
   // se thoda kam hota hai, par catalogue poora live store cover karta hai.
   assert.ok(meta.productCount >= 400);
   assert.ok(meta.liveProductCount >= 260 && meta.liveProductCount <= 287);
-  assert.equal(meta.source, "https://trendsyounique.onrender.com");
+  assert.equal(meta.source, "https://trendsyounique.fashion");
   assert.equal(meta.moneyUnit, "paise");
 });

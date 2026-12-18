@@ -45,26 +45,25 @@ export function EditorialBand() {
         <div className="relative aspect-[4/3] overflow-hidden bg-[#f0e7dd]">
           <SafeImage
             src={imageUrl("https://cdn.shopify.com/s/files/1/0738/8345/1696/files/IMG_9512.webp", 900)}
-            alt="TRENDS YOUNIQUE signature craftsmanship"
+            alt="Festive ethnic outfit from TRENDS YOUNIQUE"
             className="h-full w-full object-cover"
           />
         </div>
         <div className="max-w-[520px]">
-          <p className="text-[10.5px] tracking-[.2em] text-[#6f1d2b] uppercase">The Designer signature</p>
+          <p className="text-[10.5px] tracking-[.2em] text-[#6f1d2b] uppercase">Shopping with clarity</p>
           <h2 className="mt-2 font-display text-[28px] leading-tight font-medium sm:text-[36px]">
-            Heirloom embroidery, finished by hand
+            Details before you decide
           </h2>
           <p className="mt-3 text-[13px] leading-relaxed text-[#3d332c]">
-            Every TRENDS YOUNIQUE anarkali, lehenga and suit set is cut from premium fabric and finished by
-            karigars who have spent generations perfecting zari, sequin and thread work. Fully stitched,
-            ready to wear and delivered free across India.
+            Check each product page for available sizes, fabric information and current price. Need help
+            choosing? Message our team on WhatsApp. Shipping and return terms are listed before checkout.
           </p>
           <ul className="mt-4 grid grid-cols-2 gap-2 text-[11.5px] text-[#4a423b]">
             {[
-              "Fully stitched & ready",
-              "Premium mill-direct fabric",
-              "Free shipping pan-India",
-              "7 days easy return",
+              "Sizes listed per product",
+              "Fabric details on product pages",
+              "Free shipping on prepaid orders",
+              "Report damage or wrong item within 7 days",
             ].map((item) => (
               <li key={item} className="flex items-center gap-1.5">
                 <span className="text-[#6f1d2b]">✓</span>

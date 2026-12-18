@@ -62,7 +62,10 @@ export async function bestSellers(limit = 8): Promise<BestSeller[]> {
     used.add(handle);
   }
 
-  // naye store par orders kam hote hain — owner ki curated edit se bhar do
+  // If actual orders exist, show only genuinely sold items; never pad the
+  // bestseller ranking with unsold products. Curated fallback is for no sales yet.
+  if (picked.length) return picked;
+
   const curated = products.filter(
     (product) => product.collections?.includes("best-seller") && sellable(product),
   );

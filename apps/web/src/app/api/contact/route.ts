@@ -43,7 +43,7 @@ export async function POST(request: Request) {
     {
       ok: true,
       id: message.id,
-      message: "Thank you! Our team will reply within 24 hours.",
+      message: "Thank you! Your message has been received. For urgent help, contact us on WhatsApp.",
       channels: contactChannels(),
     },
     { status: 201 },

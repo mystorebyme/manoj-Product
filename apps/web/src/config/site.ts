@@ -81,10 +81,10 @@ export const siteConfig = {
   ogImage: `${ASSET_BASE}/images/og-image.jpg`,
   tagline: "Couture for the woman who arrives",
   description:
-    "TRENDS YOUNIQUE — designer anarkali suits, lehenga choli and printed suit sets, hand-finished for weddings and festivals. Order on WhatsApp, free shipping across India.",
-  phone: "+91 7740992663",
+    "TRENDS YOUNIQUE — Anarkali suits, lehenga choli and printed suit sets for weddings and festivals. Order on WhatsApp; free shipping on prepaid orders across India.",
+  phone: "",
   /** 10 digit — `91` app khud lagata hai */
-  whatsapp: "7740992663",
+  whatsapp: "",
   email: "care@trendsyounique.com",
   address: "Jaipur, Rajasthan, India",
   /** owner-confirmed domain (2026) — env se override ho sakta hai */

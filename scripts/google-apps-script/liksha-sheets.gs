@@ -50,8 +50,8 @@ var HEADERS = {
 
 /** Settings sheet ke keys — website inhe padhti hai */
 var DEFAULT_SETTINGS = [
-  ['support_phone', '7740992663'],
-  ['whatsapp', '7740992663'],
+  ['support_phone', ''],
+  ['whatsapp', ''],
   ['support_email', 'care@trendsyounique.com'],
   ['upi_id', ''],
   ['upi_name', 'TRENDS YOUNIQUE'],
