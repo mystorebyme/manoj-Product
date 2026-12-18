@@ -8,6 +8,7 @@ import { siteConfig } from "../config/site";
 
 export type SheetSettings = {
   announcement?: string;
+  instagramUrl?: string;
   supportPhone?: string;
   supportEmail?: string;
   whatsapp?: string;
@@ -58,6 +59,7 @@ export function normaliseSheetSettings(payload: unknown): SheetSettings | null {
 
   const settings: SheetSettings = {
     announcement: text(source.announcement ?? source.Announcement, 180),
+    instagramUrl: text(source.instagramUrl ?? source.instagram_url, 240),
     supportPhone: text(source.supportPhone ?? source.support_phone ?? source.phone, 16),
     supportEmail: text(source.supportEmail ?? source.support_email ?? source.email, 120),
     whatsapp: text(source.whatsapp ?? source.whatsapp_number, 16),

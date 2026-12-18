@@ -1,12 +1,12 @@
 import type { Product } from "@liksha/types";
 
 /**
- * Campaign engine — Diwali sale (75% off) aur mahine-ke-baad rotate hone wala flow.
+ * Campaign engine — seasonal sale aur date-based campaign flow.
  *
  * Owner ki requirement: "changes hote rehte hain every month rotate karna".
  * Isliye offer ek hi jagah config me hai, aur:
  *   • dates ke andar hi chalta hai (expired offer apne aap gayab),
- *   • price **sach me** MRP se 75% off hoti hai (koi banaya hua MRP nahi),
+ *   • eligible listed items are discounted from their recorded compare-at price,
  *   • banner ke teen breakpoint assets yahin se aate hain,
  *   • agla campaign add karna = ek object.
  *
@@ -34,23 +34,23 @@ export type Campaign = {
 
 const ASSET_BASE = process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? "";
 
-export const DIWALI_2026: Campaign = {
-  id: "diwali-2026",
-  name: "Diwali Sale",
-  headline: "Diwali Sale",
-  subline: "Flat 75% off — lehenga, anarkali & suit sets",
-  discountPercent: 75,
-  // Diwali 2026 ke aas-paas; owner env se badal sakta hai (ya naya campaign add kar sakta hai)
-  startAt: process.env.NEXT_PUBLIC_CAMPAIGN_START ?? "2026-10-24T00:00:00+05:30",
-  endAt: process.env.NEXT_PUBLIC_CAMPAIGN_END ?? "2026-11-30T23:59:59+05:30",
-  announcement: "Diwali Sale — flat 75% off, free shipping across India",
+export const NEW_YEAR_2027: Campaign = {
+  id: "new-year-2027",
+  name: "New Year Sale 2027",
+  headline: "New Year Sale 2027",
+  subline: "Up to 70% off — designer anarkali suits, lehengas & suit sets",
+  discountPercent: 70,
+  // Sale runs through January; campaign can be overridden through deployment env.
+  startAt: process.env.NEXT_PUBLIC_CAMPAIGN_START ?? "2026-12-18T00:00:00+05:30",
+  endAt: process.env.NEXT_PUBLIC_CAMPAIGN_END ?? "2027-01-31T23:59:59+05:30",
+  announcement: "New Year Sale 2027 — up to 70% off + free shipping across India",
   href: "/collections/sale",
   banners: {
-    desktop: `${ASSET_BASE}/images/banners/trends-younique-diwali-75-off-desktop.webp`,
-    tablet: `${ASSET_BASE}/images/banners/trends-younique-diwali-75-off-tablet.webp`,
-    mobile: `${ASSET_BASE}/images/banners/trends-younique-diwali-75-off-mobile.webp`,
+    desktop: `${ASSET_BASE}/images/banners/new-year-sale-2027-hero.webp`,
+    tablet: `${ASSET_BASE}/images/banners/new-year-sale-2027-hero.webp`,
+    mobile: `${ASSET_BASE}/images/banners/new-year-sale-2027-hero.webp`,
   },
-  ratios: { desktop: 1920 / 1081, tablet: 1280 / 960, mobile: 1024 / 1536 },
+  ratios: { desktop: 4 / 3, tablet: 4 / 3, mobile: 4 / 3 },
 };
 
 /**
@@ -60,7 +60,7 @@ export const DIWALI_2026: Campaign = {
  * andar wala campaign apne aap live ho jaata hai, purana apne aap band. Ek hi
  * waqt me ek campaign chalta hai (jo pehle match kare).
  */
-export const CAMPAIGNS: Campaign[] = [DIWALI_2026];
+export const CAMPAIGNS: Campaign[] = [NEW_YEAR_2027];
 
 /** Ab kaun sa campaign chal raha hai (koi nahi → `null`) */
 export const activeCampaign: Campaign | null = (() => {

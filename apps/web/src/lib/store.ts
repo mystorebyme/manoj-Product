@@ -15,6 +15,11 @@ import { activeCampaign, withCampaignPricing } from "./campaign";
  */
 const data = catalog as unknown as Catalog;
 
+/** Sarees user-facing catalog se excluded; keep product records for audit/source history. */
+function isSareeProduct(product: Product): boolean {
+  return product.category === "saree" || /\b(saree|sari|sarees)\b/i.test(`${product.title} ${product.handle} ${product.productType ?? ""}`);
+}
+
 /**
  * Build-time catalogue.
  *
@@ -22,9 +27,9 @@ const data = catalog as unknown as Catalog;
  * MRP se nikal jaati hai — card, PDP, cart, checkout, invoice aur WhatsApp message
  * sab isi price ko padhte hain, isliye kahin bhi mismatch nahi hota.
  */
-export const catalogueProducts: Product[] = data.products.map((product) =>
-  withCampaignPricing(product, activeCampaign),
-);
+export const catalogueProducts: Product[] = data.products
+  .map((product) => withCampaignPricing(product, activeCampaign))
+  .filter((product) => !isSareeProduct(product));
 export const collections: Collection[] = data.collections;
 export const catalogMeta = data.meta;
 export const colourGroups: Record<string, ColourGroup> = data.colourGroups ?? {};
@@ -46,7 +51,7 @@ export function adminProducts(): Product[] {
 
 /** catalogue + owner ke upload kiye products (naya pehle) */
 export function liveProducts(): Product[] {
-  const extra = adminProducts();
+  const extra = adminProducts().filter((product) => !isSareeProduct(product));
   if (!extra.length) return catalogueProducts;
   return [...extra, ...catalogueProducts.filter((item) => !extra.some((added) => added.handle === item.handle))];
 }
@@ -93,7 +98,9 @@ export async function getProduct(handle: string): Promise<Product | undefined> {
 }
 
 export async function getCollections(): Promise<Collection[]> {
-  return [...collections].sort((a, b) => a.sortOrder - b.sortOrder);
+  return collections
+    .filter((collection) => collection.handle !== "saree")
+    .sort((a, b) => a.sortOrder - b.sortOrder);
 }
 
 /**
@@ -110,11 +117,13 @@ export function resolveCollectionHandle(handle: string): string {
 
 export async function getCollection(handle: string): Promise<Collection | undefined> {
   const canonical = resolveCollectionHandle(handle);
+  if (canonical === "saree") return undefined;
   return collections.find((collection) => collection.handle === canonical);
 }
 
 export async function getProductsByCollection(handle: string, limit?: number): Promise<Product[]> {
   const canonical = resolveCollectionHandle(handle);
+  if (canonical === "saree") return [];
   const list = listed(liveProducts().filter((product) => product.collections.includes(canonical)));
   return typeof limit === "number" ? list.slice(0, limit) : list;
 }
@@ -128,14 +137,26 @@ export async function getLatest(limit = 12): Promise<Product[]> {
 }
 
 export async function getRelated(handle: string, limit = 8): Promise<Product[]> {
-  const all = liveProducts();
-  const current = all.find((product) => product.handle === handle);
+  const all = listed(liveProducts()).filter((product) => product.handle !== handle);
+  const current = liveProducts().find((product) => product.handle === handle);
   if (!current) return all.slice(0, limit);
-  const sameCategory = listed(all).filter(
-    (product) => product.handle !== handle && product.category === current.category,
+
+  // Prioritise genuine category matches (so lehenga pages show lehengas), then
+  // products from a specific shared edit; exclude broad tags like Sale/Trending.
+  const sameCategory = all.filter((product) => product.category === current.category);
+  const broadCollections = new Set(["sale", "new-arrivals", "trending", "best-seller", "all"]);
+  const specificEdits = current.collections.filter((collection) => !broadCollections.has(collection));
+  const sharedEdit = all.filter((product) =>
+    product.collections.some((collection) => specificEdits.includes(collection)),
   );
-  const sameColor = sameCategory.filter((product) => product.color === current.color);
-  return [...sameColor, ...sameCategory.filter((p) => !sameColor.includes(p))].slice(0, limit);
+  const ordered: Product[] = [];
+  for (const pool of [sameCategory, sharedEdit]) {
+    const sameColor = pool.filter((product) => product.color === current.color);
+    for (const product of [...sameColor, ...pool.filter((item) => !sameColor.includes(item))]) {
+      if (!ordered.some((item) => item.handle === product.handle)) ordered.push(product);
+    }
+  }
+  return ordered.slice(0, limit);
 }
 
 export function searchProducts(term: string, limit = 8) {
@@ -169,7 +190,6 @@ const CURATED_SEARCH_PHRASES = [
   "lehenga choli",
   "party wear gown",
   "sharara suit set",
-  "saree",
   "sale",
 ];
 

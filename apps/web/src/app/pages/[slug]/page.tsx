@@ -41,7 +41,7 @@ const pages: Record<string, PageContent> = {
       {
         heading: "Here when you need us",
         body: [
-          "Our team is available on WhatsApp 24/7 for sizing help, fabric close-ups and order tracking. Free shipping across India on every prepaid order, with 7 days return.",
+          "Contact our team on WhatsApp for sizing questions, fabric details and order tracking. Free shipping across India on prepaid orders. For damage or an incorrect item, raise a request within 7 days of delivery.",
         ],
       },
     ],
@@ -106,8 +106,8 @@ const pages: Record<string, PageContent> = {
   },
   "replacement-policy": {
     title: "Return Policy",
-    eyebrow: "Easy returns",
-    intro: "Simply return it within 7 days of delivery.",
+    eyebrow: "Return support",
+    intro: "Report damaged or incorrectly shipped items within 7 days of delivery.",
     sections: [
       {
         heading: "7 days return",

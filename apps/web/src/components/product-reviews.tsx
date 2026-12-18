@@ -55,11 +55,13 @@ export function ProductReviews({
     // (owner ne "Import all reviews" chalaya) — duplicate do baar na dikhe.
     const known = new Set(block.reviews.map((review) => normalizeReviewText(review.body)));
     const extra: Review[] = sheetReviews
-      .filter((review) => !known.has(normalizeReviewText(review.body)))
+      .filter((review) =>
+        !known.has(normalizeReviewText(review.body)) && Number(review.rating) >= 1 && Number(review.rating) <= 5,
+      )
       .map((review, index) => ({
         id: `sheet-${index}`,
         author: review.name || "Customer",
-        rating: Number(review.rating) || 5,
+        rating: Number(review.rating),
         title: review.title || undefined,
         body: review.body,
         date: review.date,

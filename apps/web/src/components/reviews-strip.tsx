@@ -3,8 +3,8 @@ import { ReviewsTicker } from "@/components/reviews-ticker";
 import { Stars } from "@/components/stars";
 
 /**
- * Home par customer reviews — **har 1 second** ek naya approved review rotate
- * hota hai (client component). Reviews sync + Google Sheet ke approved reviews,
+ * Home par customer reviews — approved feedback ko comfortably readable pace par
+ * rotate kiya jaata hai (client component). Reviews sync + Google Sheet ke approved reviews,
  * dono se aate hain (koi dummy review nahi).
  */
 export function ReviewsStrip() {
@@ -28,10 +28,16 @@ export function ReviewsStrip() {
             Loved by our customers
           </h2>
           <div className="mt-2 flex items-center justify-center gap-2">
-            <Stars value={shopRating.rating || 5} size={16} />
-            <span className="text-[12px] text-[#6f6259]">
-              {(shopRating.rating || 5).toFixed(1)} / 5 · {shopRating.count} reviews
-            </span>
+            {shopRating.rating > 0 && shopRating.count > 0 ? (
+              <>
+                <Stars value={shopRating.rating} size={16} />
+                <span className="text-[12px] text-[#6f6259]">
+                  {shopRating.rating.toFixed(1)} / 5 · {shopRating.count} reviews
+                </span>
+              </>
+            ) : (
+              <span className="text-[12px] text-[#6f6259]">Recent customer feedback</span>
+            )}
           </div>
         </div>
 

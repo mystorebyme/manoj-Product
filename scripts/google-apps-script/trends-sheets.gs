@@ -139,12 +139,13 @@ var HEADERS = {
 var DEFAULT_SETTINGS = [
   ['brand_name', 'TRENDS YOUNIQUE', 'Header / invoice / WhatsApp name'],
   ['tagline', 'Couture for the woman who arrives', 'Home hero sub-line'],
-  ['support_phone', '7740992663', 'Footer + contact page'],
-  ['whatsapp', '7740992663', 'Sabhi WhatsApp order links yahin se (10 digit)'],
+  ['support_phone', '', 'Footer + contact page'],
+  ['whatsapp', '', 'Sabhi WhatsApp order links yahin se (10 digit)'],
   ['support_email', '', 'Contact / footer mailto'],
   ['upi_id', '', 'Checkout QR + UPI ID (khaali = UPI card chhupa rahega)'],
   ['upi_name', 'TRENDS YOUNIQUE', 'UPI app me payee name'],
-  ['announcement', 'New drop live — free shipping across India', 'Top announcement bar'],
+  ['announcement', 'New Year Sale 2027 — up to 70% off + free shipping across India', 'Top announcement bar'],
+  ['instagram_url', '', 'Instagram profile URL or @handle — footer social link'],
   ['free_shipping', 'true', 'true = sabhi orders free shipping'],
   ['shipping_fee', '0', 'Sirf tab jab free_shipping false ho (₹)'],
   ['gstin', '', 'Invoice par (khaali = nahi chhapega)'],
@@ -574,14 +575,14 @@ function publicSettings_() {
   var all = readSettings_();
   var pick = ['brand_name', 'tagline', 'support_phone', 'whatsapp', 'support_email',
     'upi_id', 'upi_name', 'announcement', 'free_shipping', 'shipping_fee',
-    'max_qty_per_item', 'max_qty_bulk', 'max_qty_per_order',
+    'max_qty_per_item', 'max_qty_bulk', 'max_qty_per_order', 'instagram_url',
     'blocked_states', 'blocked_pincodes'];
   var camel = {
     brand_name: 'brandName', tagline: 'tagline', support_phone: 'supportPhone',
     whatsapp: 'whatsapp', support_email: 'supportEmail', upi_id: 'upiId',
     upi_name: 'upiName', announcement: 'announcement', free_shipping: 'freeShipping',
     shipping_fee: 'shippingFee', max_qty_per_item: 'maxQtyPerItem',
-    max_qty_bulk: 'maxQtyBulk', max_qty_per_order: 'maxQtyPerOrder',
+    max_qty_bulk: 'maxQtyBulk', max_qty_per_order: 'maxQtyPerOrder', instagram_url: 'instagramUrl',
     blocked_states: 'blockedStates', blocked_pincodes: 'blockedPincodes',
   };
   var out = {};

@@ -18,7 +18,7 @@ const CATEGORY_LINKS: Record<ProductCategory, string> = {
   anarkali: "/collections/party-wear-gown",
   lehnga: "/collections/lehnga-choli",
   printed: "/collections/printed-suit-set",
-  saree: "/collections/saree",
+  saree: "/collections",
   gown: "/collections/party-wear-gown",
   sharara: "/collections/party-wear-gown",
   other: "/collections/new-arrivals",

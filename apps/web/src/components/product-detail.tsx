@@ -515,7 +515,7 @@ export function ProductDetail({
 
 
         <p className="mt-3 text-[11px] tracking-[.06em] text-[#8a7d72]">
-          Free shipping across India · 7 days return · payment link on WhatsApp
+          Free shipping on prepaid orders · 7-day issue reporting for damaged or incorrect items
         </p>
 
         <div className="mt-4 border border-[#ece1d3] bg-[#fdfaf5] p-3">

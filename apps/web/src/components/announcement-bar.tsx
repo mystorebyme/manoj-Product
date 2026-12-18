@@ -5,51 +5,61 @@ import { useEffect, useMemo, useState } from "react";
 import { useStoreSettings } from "@/components/store-settings-provider";
 import { activeCampaign } from "@/lib/campaign";
 
-/**
- * Announcement bar — live store par 3 messages rotate hote hain (flickity autoplay).
- * Yahan lightweight fade/slide rotation hai, koi library nahi.
- */
-const MESSAGES = [
-  // campaign chal raha ho to sabse pehle wahi (sheet se aaya announcement usse bhi pehle)
-  ...(activeCampaign
-    ? [{ text: activeCampaign.announcement, href: activeCampaign.href }]
-    : []),
+type Announcement = { text: string; href: string };
+
+/** Messages never make unverified promises; campaign copy comes from the active campaign. */
+const MESSAGES: Announcement[] = [
+  ...(activeCampaign ? [{ text: activeCampaign.announcement, href: activeCampaign.href }] : []),
   { text: "Free shipping across India — every order", href: "/policies/shipping-policy" },
   { text: "Order on WhatsApp — instant size & price confirmation", href: "/collections" },
-  { text: "Hand-finished in Jaipur · limited runs", href: "/pages/about-us" },
-  { text: "7 day easy return on every order", href: "/policies/refund-and-return-policy" },
+  { text: "Jaipur-based ethnic wear label", href: "/pages/about-us" },
+  { text: "7-day reporting window for damaged or incorrect items", href: "/policies/refund-and-return-policy" },
 ];
+
+const INITIAL_MESSAGE: Announcement = activeCampaign
+  ? { text: activeCampaign.announcement, href: activeCampaign.href }
+  : MESSAGES[0]!;
 
 export function AnnouncementBar() {
   const { announcement } = useStoreSettings();
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(true);
+  const [hydrated, setHydrated] = useState(false);
 
-  // owner ki Google Sheet / admin se aaya announcement sabse pehle
-  const messages = useMemo(
-    () =>
-      announcement
-        ? [{ text: announcement, href: "/collections/sale" }, ...MESSAGES]
-        : MESSAGES,
-    [announcement],
-  );
+  // Keep the first server/client render identical; live sheet settings apply after hydration.
+  useEffect(() => setHydrated(true), []);
+
+  const messages = useMemo(() => {
+    const candidates = announcement ? [{ text: announcement, href: "/collections/sale" }, ...MESSAGES] : MESSAGES;
+    const seen = new Set<string>();
+    return candidates.filter((message) => {
+      const key = message.text.trim().toLowerCase();
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [announcement]);
 
   useEffect(() => {
-    if (messages.length < 2) return;
+    if (!hydrated || messages.length < 2) return;
     const timer = window.setInterval(() => {
       setIndex((current) => (current + 1) % messages.length);
-    }, 4200);
+    }, 6000);
     return () => window.clearInterval(timer);
+  }, [hydrated, messages.length]);
+
+  useEffect(() => {
+    setIndex((current) => (messages.length ? current % messages.length : 0));
   }, [messages.length]);
 
   if (!visible) return null;
-  const message = messages[index % messages.length];
+  const message = hydrated ? messages[index % messages.length]! : INITIAL_MESSAGE;
 
   return (
     <div className="relative bg-[#2a0b13] text-white" data-testid="announcement-bar">
       <div className="container-liksha flex h-9 items-center justify-center">
         <Link
-          key={message.text}
+          key={`${message.text}-${message.href}`}
           href={message.href}
           className="animate-soft-fade px-6 text-center text-[10px] font-medium tracking-[.22em] text-[#f0e2cd] uppercase hover:text-[#e2c894] sm:text-[10.5px]"
         >

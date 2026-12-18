@@ -92,6 +92,7 @@ test("sheet settings parser handles Apps Script shapes", () => {
     ok: true,
     settings: {
       upi_id: "store@upi",
+      instagram_url: "@trendsyounique",
       support_phone: "7740992663",
       support_email: "care@trendsyounique.com",
       announcement: "New drop live — free shipping across India",
@@ -99,6 +100,7 @@ test("sheet settings parser handles Apps Script shapes", () => {
     },
   });
   assert.equal(parsed?.upiId, "store@upi");
+  assert.equal(parsed?.instagramUrl, "@trendsyounique");
   assert.equal(parsed?.supportPhone, "7740992663");
   assert.equal(parsed?.freeShipping, true);
   assert.equal(normaliseSheetSettings({ ok: false }), null);

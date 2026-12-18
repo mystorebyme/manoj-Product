@@ -14,7 +14,6 @@ import { useStoreSettings } from "@/components/store-settings-provider";
 import { SafeImage } from "@/components/safe-image";
 import { BrandLockup } from "@/components/brand-lockup";
 import { cartWhatsAppMessage, logWhatsAppEnquiry, whatsappLink, whatsappNumber } from "@/lib/whatsapp";
-import { activeCampaign } from "@/lib/campaign";
 
 /**
  * Desktop nav — sirf wahi categories jo sach me products rakhti hain (khaali
@@ -34,29 +33,16 @@ const quickLinks = [
   { label: "CONTACT", href: "/pages/contact" },
 ];
 
-// Fallback copy — admin → Settings se announcement set ho to wahi dikhta hai
-const defaultAnnouncements = [
-  ...(activeCampaign ? [activeCampaign.announcement] : []),
-  "New season 2026 — the couture edit is live",
-  "Free shipping across India — every order",
-  "Same-day dispatch on prepaid orders",
-  "Order on WhatsApp — instant size & price help",
-];
-
 export function SiteHeader() {
   const { count, openCart, lines, removeLine, pendingRemove, setQuantity, subtotal } = useCart();
   const { wishlist } = useWishlist();
-  const { whatsapp, supportPhone, announcement } = useStoreSettings();
+  const { whatsapp, supportPhone } = useStoreSettings();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
-  const [bannerIndex, setBannerIndex] = useState(0);
   const pathname = usePathname();
   const router = useRouter();
-
-  // owner (admin ya Google Sheet) se announcement badalte hi header par wahi dikhta hai
-  const announcements = announcement ? [announcement, ...defaultAnnouncements] : defaultAnnouncements;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -171,35 +157,25 @@ export function SiteHeader() {
       <div className="bg-[#2a0b13] text-[#f0e2cd]">
         <div className="mx-auto flex min-h-9 max-w-[1400px] items-center justify-between gap-3 px-4 py-1.5">
           {/* phone — desktop/tablet par */}
-          <a
-            href={`tel:+91${supportPhone.replace(/\D/g, "").slice(-10)}`}
-            className="hidden shrink-0 items-center gap-1.5 text-[11px] tracking-[.06em] md:flex"
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-              <path d="M6 3h3l2 5-2 1a12 12 0 0 0 6 6l1-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z" />
-            </svg>
-            +91 {supportPhone.replace(/\D/g, "").slice(-10)}
-          </a>
+          {supportPhone && (
+            <a
+              href={`tel:+91${supportPhone.replace(/\D/g, "").slice(-10)}`}
+              className="hidden shrink-0 items-center gap-1.5 text-[11px] tracking-[.06em] md:flex"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+                <path d="M6 3h3l2 5-2 1a12 12 0 0 0 6 6l1-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z" />
+              </svg>
+              +91 {supportPhone.replace(/\D/g, "").slice(-10)}
+            </a>
+          )}
 
-          {/* rotating announcement — sab screens par (mobile par akela) */}
-          <p
-            key={bannerIndex}
-            className="animate-[fadeIn_.5s_ease] flex-1 text-center text-[10px] leading-tight tracking-[.22em] text-[#f0e2cd] uppercase sm:text-[10.5px]"
-          >
-            {announcements[bannerIndex]}
+          {/* Factual, stable utility copy; promotions and delivery promises belong in managed settings. */}
+          <p className="flex-1 text-center text-[10px] leading-tight tracking-[.22em] text-[#f0e2cd] uppercase sm:text-[10.5px]">
+            Jaipur-based ethnic wear
           </p>
 
           <div className="hidden shrink-0 items-center gap-2 lg:flex">
-            <span className="text-[10px] tracking-[.18em] text-[#d9bb84] uppercase">Hand-finished in Jaipur</span>
-            {announcements.map((item, index) => (
-              <button
-                key={item}
-                type="button"
-                aria-label={`Announcement ${index + 1}`}
-                onClick={() => setBannerIndex(index)}
-                className={`h-1.5 w-1.5 rounded-full transition ${bannerIndex === index ? "bg-white" : "bg-white/40"}`}
-              />
-            ))}
+            <span className="text-[10px] tracking-[.18em] text-[#d9bb84] uppercase">Shop online · Contact us for help</span>
           </div>
         </div>
       </div>
@@ -321,7 +297,8 @@ export function SiteHeader() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative whitespace-nowrap py-2.5 text-[10px] font-medium tracking-[.16em] uppercase transition-colors hover:text-[#6f1d2b] xl:text-[10.5px] ${
+                  aria-current={active ? "page" : undefined}
+                  className={`relative whitespace-nowrap py-2.5 text-[10px] font-medium tracking-[.16em] uppercase transition-colors hover:text-[#6f1d2b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b08a4a] xl:text-[10.5px] ${
                     active ? "text-[#6f1d2b]" : "text-[#3a2f29]"
                   } after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:bg-[#b08a4a] after:transition-all after:duration-300 hover:after:w-full ${
                     active ? "after:w-full" : ""

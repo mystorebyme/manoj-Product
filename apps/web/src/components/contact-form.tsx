@@ -64,7 +64,7 @@ export function ContactForm() {
       <div className="border border-[#d6e8d9] bg-[#f2f8f3] p-6 text-center" data-testid="contact-success">
         <p className="font-display text-[21px] text-[#2f7a3f]">Message received!</p>
         <p className="mt-1 text-[12.5px] text-[#3d332c]">
-          Our team will reply within 24 hours. For an instant reply, WhatsApp us on {SUPPORT_WHATSAPP}.
+          Need help sooner? Message us on WhatsApp at {SUPPORT_WHATSAPP}.
         </p>
         <div className="mt-3 flex flex-wrap justify-center gap-2">
           <a

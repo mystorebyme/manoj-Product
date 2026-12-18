@@ -11,6 +11,7 @@ import { readSheetSettings, writeSheetSettings } from "./google-sheets";
  */
 export type StoreSettings = {
   announcement: string;
+  instagramUrl: string;
   freeShipping: boolean;
   /** payment yahan aata hai — owner Google Sheet se badal sakta hai */
   upiId: string;
@@ -33,14 +34,15 @@ export type StoreSettings = {
 };
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
-  announcement: "New season 2026 — the couture edit is live",
+  announcement: "New Year Sale 2027 — up to 70% off + free shipping across India",
+  instagramUrl: "",
   freeShipping: true,
   upiId: process.env.STORE_UPI_ID ?? "",
   upiName: process.env.STORE_UPI_NAME ?? "TRENDS YOUNIQUE",
   gstin: process.env.SELLER_GSTIN ?? "",
-  supportPhone: "7740992663",
+  supportPhone: "",
   supportEmail: "care@trendsyounique.com",
-  whatsapp: "7740992663",
+  whatsapp: "",
   adminUrl: process.env.ADMIN_PANEL_URL ?? "",
   brandName: "TRENDS YOUNIQUE",
   tagline: "Couture for the woman who arrives",
@@ -61,6 +63,7 @@ export function normalizeStoreSettings(input: unknown): StoreSettings {
     typeof value === "string" && value.trim() ? value.trim().slice(0, max) : fallback;
   return {
     announcement: typeof raw.announcement === "string" ? raw.announcement.trim().slice(0, 180) : base.announcement,
+    instagramUrl: typeof raw.instagramUrl === "string" ? raw.instagramUrl.trim().slice(0, 240) : base.instagramUrl,
     freeShipping: raw.freeShipping !== false,
     upiId: text(raw.upiId, base.upiId, 80),
     upiName: text(raw.upiName, base.upiName, 80),
@@ -110,6 +113,7 @@ export async function getStoreSettings(options: { fresh?: boolean } = {}): Promi
     ? normalizeStoreSettings({
         ...stored,
         ...(sheet.announcement ? { announcement: sheet.announcement } : {}),
+        ...(sheet.instagramUrl ? { instagramUrl: sheet.instagramUrl } : {}),
         ...(sheet.supportPhone ? { supportPhone: sheet.supportPhone } : {}),
         ...(sheet.supportEmail ? { supportEmail: sheet.supportEmail } : {}),
         ...(sheet.whatsapp ? { whatsapp: sheet.whatsapp } : {}),

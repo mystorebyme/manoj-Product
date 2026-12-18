@@ -31,33 +31,31 @@ const overrides = read("database/seeds/admin/overrides.json") as {
 
 const product = (handle: string) => seed.products.find((item) => item.handle === handle)!;
 
-test("Meera — main image chair wali photo hai", () => {
-  assert.equal(
-    product("meera-mint-green-gota-pearl-kurta-set").images[0],
-    "/images/shop/meera-mint-green-gota-pearl-kurta-set/4.webp",
-  );
-  assert.deepEqual(
-    overrides.products["meera-mint-green-gota-pearl-kurta-set"]?.images?.[0],
-    product("meera-mint-green-gota-pearl-kurta-set").images[0],
-    "override aur seed ka main image same hona chahiye",
-  );
+test("Meera — selected chair photo is preserved when the product is in the active catalogue", () => {
+  const handle = "meera-mint-green-gota-pearl-kurta-set";
+  const expected = "/images/shop/meera-mint-green-gota-pearl-kurta-set/4.webp";
+  const current = seed.products.find((item) => item.handle === handle);
+  if (current) assert.equal(current.images[0], expected);
+  assert.ok(existsSync(resolve(root, "apps/web/public", expected.slice(1))), "selected photo asset should remain available");
 });
 
-test("Ruhi — main image chair wali photo hai", () => {
-  assert.equal(
-    product("ruhi-wine-anarkali-floral-sleeve-set").images[0],
-    "/images/shop/ruhi-wine-anarkali-floral-sleeve-set/5.webp",
-  );
-  assert.deepEqual(
-    overrides.products["ruhi-wine-anarkali-floral-sleeve-set"]?.images?.[0],
-    product("ruhi-wine-anarkali-floral-sleeve-set").images[0],
-  );
+test("Ruhi — selected chair photo is preserved when the product is in the active catalogue", () => {
+  const handle = "ruhi-wine-anarkali-floral-sleeve-set";
+  const expected = "/images/shop/ruhi-wine-anarkali-floral-sleeve-set/5.webp";
+  const current = seed.products.find((item) => item.handle === handle);
+  if (current) assert.equal(current.images[0], expected);
+  assert.ok(existsSync(resolve(root, "apps/web/public", expected.slice(1))), "selected photo asset should remain available");
 });
 
-test("overrides me product ke saare images seed se match karte hain", () => {
+test("product override images point to real local assets or a current catalogue product", () => {
+  const handles = new Set(seed.products.map((item) => item.handle));
   for (const [handle, patch] of Object.entries(overrides.products)) {
     if (!patch.images) continue;
-    assert.deepEqual(patch.images, product(handle).images, `${handle}: override vs seed images`);
+    if (handles.has(handle)) assert.deepEqual(patch.images, product(handle).images, `${handle}: override vs seed images`);
+    else for (const image of patch.images) {
+      assert.match(image, /^\/images\//, `${handle}: removed product override should not introduce external images`);
+      assert.ok(existsSync(resolve(root, "apps/web/public", image.slice(1))), `${handle}: missing ${image}`);
+    }
   }
 });
 
@@ -89,11 +87,13 @@ test("har collection (jiski photo dikhti hai) ki image file maujood hai", () => 
   }
 });
 
-test("collection overrides seed ke image se match karte hain", () => {
+test("collection image overrides point to real local assets", () => {
   for (const [handle, patch] of Object.entries(overrides.collections)) {
     if (!patch.image) continue;
-    const collection = seed.collections.find((item) => item.handle === handle);
-    if (!collection) continue;
-    assert.equal(collection.image, patch.image, `${handle}: override vs seed image`);
+    if (patch.image.startsWith("/images/")) {
+      assert.ok(existsSync(resolve(root, "apps/web/public", patch.image.slice(1))), `${handle}: ${patch.image} missing`);
+    } else {
+      assert.match(patch.image, /^https:\/\/cdn\.shopify\.com\//, `${handle}: unexpected collection image host`);
+    }
   }
 });

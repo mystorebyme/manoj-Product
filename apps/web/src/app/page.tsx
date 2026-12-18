@@ -22,7 +22,7 @@ export const revalidate = 600;
 export const metadata: Metadata = {
   title: "TRENDS YOUNIQUE | Designer Anarkali Suits, Lehenga Choli & Suit Sets",
   description:
-    "Shop designer Anarkali suits, lehanga choli and printed suit sets at TRENDS YOUNIQUE. Hand-finished pieces, free shipping within India and express dispatch.",
+    "Shop Anarkali suits, lehenga choli and printed suit sets at TRENDS YOUNIQUE. New Year Sale 2027 is live with free shipping across India.",
   alternates: { canonical: "/" },
 };
 
@@ -73,7 +73,9 @@ export default async function HomePage() {
   const explore = rail("explore");
 
   // best sellers — asli orders se ranked (orders empty ho to curated edit)
-  const bestSellerPicks = (await bestSellers(8)).map(({ product }) => compactProduct(product));
+  const bestSellerResults = await bestSellers(8);
+  const bestSellerPicks = bestSellerResults.map(({ product }) => compactProduct(product));
+  const bestSellersBasedOnOrders = bestSellerResults.some(({ sold }) => sold > 0);
 
   const anarkaliCollection = await getCollection("party-wear-gown");
   const lehngaCollection = await getCollection("lehnga-choli");
@@ -91,7 +93,7 @@ export default async function HomePage() {
     { href: "/collections/new-arrivals", title: "New Arrivals", image: newArrivalsCollection?.image, count: byCollection("new-arrivals").length },
     { href: "/collections/trends-signature", title: "Trends Signature", image: choiceCollection?.image, count: byCollection("trends-signature").length },
     { href: "/collections/sale", title: "Sale", image: saleCollection?.image, count: byCollection("sale").length },
-    { href: "/collections/wedding-collection", title: "Wedding", image: weddingCollection?.image, count: byCollection("weddin-collection").length },
+    { href: "/collections/wedding-collection", title: "Wedding", image: weddingCollection?.image, count: byCollection("wedding-collection").length },
   ];
 
   const jsonLd = {
@@ -112,7 +114,7 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* ── hero ──
-          Campaign chalu ho to owner ka Diwali banner (text banner me hi hai, isliye
+          Campaign chalu ho to sale artwork (text banner me hi hai, isliye
           koi overlay copy nahi — warna do headline ek doosre par chadh jaate hain).
           Campaign khatam hote hi apne aap editorial hero wapas aa jaata hai. */}
       <section className="relative bg-[#efe4d4]" data-testid="hero-banner" aria-label={activeCampaign ? `${activeCampaign.name} — ${siteConfig.name}` : `TRENDS YOUNIQUE new season`}>
@@ -125,14 +127,14 @@ export default async function HomePage() {
               className="group block w-full overflow-hidden"
             >
               <picture>
-                <source media="(min-width:1024px)" srcSet={activeCampaign.banners.desktop} width={1920} height={1081} />
-                <source media="(min-width:768px)" srcSet={activeCampaign.banners.tablet} width={1280} height={960} />
+                <source media="(min-width:1024px)" srcSet={activeCampaign.banners.desktop} width={2304} height={1728} />
+                <source media="(min-width:768px)" srcSet={activeCampaign.banners.tablet} width={2304} height={1728} />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={activeCampaign.banners.mobile}
-                  alt={`${siteConfig.name} ${activeCampaign.name} — flat ${activeCampaign.discountPercent}% off on lehenga, anarkali and suit sets`}
-                  width={1024}
-                  height={1536}
+                  alt={`${siteConfig.name} ${activeCampaign.name} — up to ${activeCampaign.discountPercent}% off on lehenga, anarkali and suit sets`}
+                  width={2304}
+                  height={1728}
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
@@ -159,21 +161,20 @@ export default async function HomePage() {
             </picture>
 
             {/* vertical signature — editorial magazine jaisa side label */}
-            <span className="hero-side">Hand-finished in Jaipur · Est. 2026</span>
+            <span className="hero-side">TRENDS YOUNIQUE · Jaipur</span>
 
             {/* overlay copy — mobile par neeche, desktop par left me */}
             <div className="absolute inset-0 flex items-end justify-start sm:items-center">
               <div className="w-full max-w-[760px] px-6 pb-9 sm:px-10 sm:pb-0 lg:px-16">
                 <p className="ty-rule text-[10px] font-semibold tracking-[.34em] text-[#e6cb98] uppercase sm:text-[11px]">
-                  New season · 2026
+                  The festive edit
                 </p>
                 <h1 className="mt-3 font-display text-[34px] leading-[1.05] font-medium text-white sm:text-[46px] lg:text-[62px]">
                   Couture for the
                   <br className="hidden sm:block" /> woman who arrives
                 </h1>
                 <p className="mt-4 max-w-[42ch] text-[12.5px] leading-relaxed text-[#f2e6d6] sm:text-[13.5px]">
-                  Hand-finished anarkali suits, lehenga choli and printed sets — made in limited runs,
-                  delivered across India.
+                  Anarkali suits, lehenga choli and printed sets for celebrations across India.
                 </p>
                 <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center">
                   <Link href={HERO_HREF} className="btn-primary w-full justify-center sm:w-auto">
@@ -192,7 +193,7 @@ export default async function HomePage() {
                   </a>
                 </div>
                 <p className="mt-4 text-[10.5px] tracking-[.16em] text-[#e7d9c6] uppercase">
-                  Free shipping · 7 day return · WhatsApp ordering
+                  Free shipping · 7-day issue window for damaged or incorrect items · WhatsApp help
                 </p>
                 <div className="mt-5 hidden items-center gap-4 border-t border-white/25 pt-4 sm:flex">
                   {[
@@ -219,10 +220,10 @@ export default async function HomePage() {
           <div className="border-y border-[#e4d7c5] ty-paper">
             <ul className="ty-trust container-liksha grid grid-cols-2 text-center md:grid-cols-4">
               {[
-                { title: "Hand-finished in Jaipur", note: "Zari, sequin & mirror work" },
-                { title: "Free shipping pan-India", note: "Dispatched within 24 hours" },
-                { title: "Order on WhatsApp", note: "Stylist help before you buy" },
-                { title: "7 day easy return", note: "Size ya fit ka issue? Solved" },
+                { title: "Shipping across India", note: "Free on prepaid orders" },
+                { title: "Dispatch timeline", note: "Usually 1–2 working days" },
+                { title: "WhatsApp support", note: "Ask about size, order or delivery" },
+                { title: "Return support", note: "Report damage or wrong item within 7 days" },
               ].map((item) => (
                 <li key={item.title} className="px-4 py-4 md:py-5">
                   <p className="text-[10.5px] font-semibold tracking-[.14em] text-[#4a1220] uppercase">{item.title}</p>
@@ -238,7 +239,7 @@ export default async function HomePage() {
 
       <ProductRail rail="trendy" products={trendy.initial} pool={trendy.pool} />
 
-      <BestSellersRail initial={bestSellerPicks} />
+      <BestSellersRail initial={bestSellerPicks} initiallyBasedOnOrders={bestSellersBasedOnOrders} />
 
       <ProductRail rail="newArrivals" products={newArrivalsRail.initial} pool={newArrivalsRail.pool} />
 
