@@ -78,7 +78,11 @@ export function StoreSettingsProvider({ children }: { children: ReactNode }) {
       ({
         ...current,
         ...Object.fromEntries(
-          Object.entries(live).filter(([, value]) => value !== undefined && value !== "" && value !== null),
+          Object.entries(live).filter(([key, value]) =>
+            key === "supportPhone" || key === "whatsapp"
+              ? value !== undefined && value !== null
+              : value !== undefined && value !== "" && value !== null,
+          ),
         ),
       }) as PublicSettings,
     );

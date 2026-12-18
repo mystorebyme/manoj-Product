@@ -114,9 +114,10 @@ export async function getStoreSettings(options: { fresh?: boolean } = {}): Promi
         ...stored,
         ...(sheet.announcement ? { announcement: sheet.announcement } : {}),
         ...(sheet.instagramUrl ? { instagramUrl: sheet.instagramUrl } : {}),
-        ...(sheet.supportPhone ? { supportPhone: sheet.supportPhone } : {}),
+        // A missing contact key in an otherwise valid Sheet response is unset, never a reason to revive a DB value.
+        supportPhone: sheet.supportPhone ?? "",
         ...(sheet.supportEmail ? { supportEmail: sheet.supportEmail } : {}),
-        ...(sheet.whatsapp ? { whatsapp: sheet.whatsapp } : {}),
+        whatsapp: sheet.whatsapp ?? "",
         ...(sheet.upiId ? { upiId: sheet.upiId } : {}),
         ...(sheet.upiName ? { upiName: sheet.upiName } : {}),
         ...(sheet.gstin ? { gstin: sheet.gstin } : {}),
@@ -131,7 +132,10 @@ export async function getStoreSettings(options: { fresh?: boolean } = {}): Promi
           ? { updatedAt: new Date().toISOString(), updatedBy: "google-sheet" }
           : {}),
       })
-    : stored;
+    // Contact channels are never restored from database/env backups: the Sheet is
+    // their only public source. If Sheet is unconfigured or temporarily unavailable,
+    // fail closed instead of showing a stale number.
+    : normalizeStoreSettings({ ...stored, supportPhone: "", whatsapp: "" });
 
   cache = { at: Date.now(), value };
   return value;

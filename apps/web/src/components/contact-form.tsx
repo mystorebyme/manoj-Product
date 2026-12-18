@@ -4,10 +4,7 @@ import { useState } from "react";
 import { postJson } from "@/lib/http-json";
 import { relayMessageToSheet } from "@/lib/sheet-relay";
 import { apiUrl } from "@/lib/api-base";
-import { DEFAULT_PUBLIC_SETTINGS, useStoreSettings } from "@/components/store-settings-provider";
-
-/** fallback — live value Google Sheet / admin settings se aati hai (`Settings` tab) */
-const FALLBACK_WHATSAPP = DEFAULT_PUBLIC_SETTINGS.whatsapp;
+import { useStoreSettings } from "@/components/store-settings-provider";
 
 /**
  * WhatsApp fallback — website par support **email nahi** dikhta (owner ki request).
@@ -32,7 +29,7 @@ function whatsappHref(
 
 export function ContactForm() {
   const { whatsapp } = useStoreSettings();
-  const SUPPORT_WHATSAPP = whatsapp || FALLBACK_WHATSAPP;
+  const SUPPORT_WHATSAPP = whatsapp;
   const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "Order enquiry", message: "" });
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
@@ -63,20 +60,23 @@ export function ContactForm() {
     return (
       <div className="border border-[#d6e8d9] bg-[#f2f8f3] p-6 text-center" data-testid="contact-success">
         <p className="font-display text-[21px] text-[#2f7a3f]">Message received!</p>
-        <p className="mt-1 text-[12.5px] text-[#3d332c]">
-          Need help sooner? Message us on WhatsApp at {SUPPORT_WHATSAPP}.
-        </p>
-        <div className="mt-3 flex flex-wrap justify-center gap-2">
-          <a
-            href={`https://wa.me/91${SUPPORT_WHATSAPP}?text=${encodeURIComponent("Hi TRENDS YOUNIQUE, I sent a message from the website.")}`}
-            target="_blank"
-            rel="noreferrer"
-            className="bg-[#25d366] px-4 py-2 text-[11px] font-semibold tracking-[.12em] text-white uppercase"
-          >
-            WhatsApp us
-          </a>
-
-        </div>
+        {SUPPORT_WHATSAPP ? (
+          <>
+            <p className="mt-1 text-[12.5px] text-[#3d332c]">
+              Need help sooner? Message us on WhatsApp at {SUPPORT_WHATSAPP}.
+            </p>
+            <div className="mt-3 flex flex-wrap justify-center gap-2">
+              <a
+                href={whatsappHref(form, SUPPORT_WHATSAPP)}
+                target="_blank"
+                rel="noreferrer"
+                className="bg-[#25d366] px-4 py-2 text-[11px] font-semibold tracking-[.12em] text-white uppercase"
+              >
+                WhatsApp us
+              </a>
+            </div>
+          </>
+        ) : null}
       </div>
     );
   }
@@ -127,14 +127,15 @@ export function ContactForm() {
       {error ? (
         <div className="mt-2 text-[11.5px] text-[#b3261e]" role="alert">
           <p>{error}</p>
-          {/* honest fallback — static preview / server down par message kho na jaye */}
-          <p className="mt-1 text-[#3d332c]">
-            Aap seedha{" "}
-            <a href={whatsappHref(form, SUPPORT_WHATSAPP)} target="_blank" rel="noreferrer" className="underline">
-              WhatsApp {SUPPORT_WHATSAPP}
-            </a>{" "}
-            par bhi bhej sakte hain.
-          </p>
+          {SUPPORT_WHATSAPP ? (
+            <p className="mt-1 text-[#3d332c]">
+              Aap seedha{" "}
+              <a href={whatsappHref(form, SUPPORT_WHATSAPP)} target="_blank" rel="noreferrer" className="underline">
+                WhatsApp {SUPPORT_WHATSAPP}
+              </a>{" "}
+              par bhi bhej sakte hain.
+            </p>
+          ) : null}
         </div>
       ) : null}
       <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -146,15 +147,17 @@ export function ContactForm() {
         >
           {status === "loading" ? "Sending…" : "Send message"}
         </button>
-        <a
-          href={whatsappHref(form, SUPPORT_WHATSAPP)}
-          target="_blank"
-          rel="noreferrer"
-          data-testid="contact-whatsapp"
-          className="text-[11.5px] text-[#3d332c] underline decoration-[#c9b9a8] underline-offset-4 hover:text-[#6f1d2b]"
-        >
-          or WhatsApp {SUPPORT_WHATSAPP}
-        </a>
+        {SUPPORT_WHATSAPP ? (
+          <a
+            href={whatsappHref(form, SUPPORT_WHATSAPP)}
+            target="_blank"
+            rel="noreferrer"
+            data-testid="contact-whatsapp"
+            className="text-[11.5px] text-[#3d332c] underline decoration-[#c9b9a8] underline-offset-4 hover:text-[#6f1d2b]"
+          >
+            or WhatsApp {SUPPORT_WHATSAPP}
+          </a>
+        ) : null}
       </div>
     </form>
   );

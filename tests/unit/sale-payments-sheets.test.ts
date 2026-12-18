@@ -103,6 +103,12 @@ test("sheet settings parser handles Apps Script shapes", () => {
   assert.equal(parsed?.instagramUrl, "@trendsyounique");
   assert.equal(parsed?.supportPhone, "9000000000");
   assert.equal(parsed?.freeShipping, true);
+  const clearedChannels = normaliseSheetSettings({
+    ok: true,
+    settings: { support_phone: "", whatsapp: "" },
+  });
+  assert.equal(clearedChannels?.supportPhone, "");
+  assert.equal(clearedChannels?.whatsapp, "");
   assert.equal(normaliseSheetSettings({ ok: false }), null);
   assert.equal(normaliseSheetSettings({ settings: {} }), null);
 });

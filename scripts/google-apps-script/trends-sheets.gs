@@ -594,6 +594,10 @@ function publicSettings_() {
     if (value === undefined) return;
     out[camel[key]] = value;
   });
+  // Always return both contact-channel keys. An explicitly blank cell means remove
+  // any previously cached/database number rather than silently resurrecting it.
+  out.supportPhone = String(all.support_phone || '').trim();
+  out.whatsapp = String(all.whatsapp || '').trim();
   return out;
 }
 
