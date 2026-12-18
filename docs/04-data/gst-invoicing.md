@@ -38,7 +38,7 @@ GET /orders/:orderNumber/invoice?phone=XXXX            → printable HTML
 ```bash
 SELLER_GSTIN=08AAFCL1234A1Z5     # apna GSTIN
 SELLER_EMAIL=care@trendsyounique.com
-SELLER_PHONE=+91 7740992663
+SELLER_PHONE=unset
 GST_HSN=6204                     # women's suits/dresses
 ```
 

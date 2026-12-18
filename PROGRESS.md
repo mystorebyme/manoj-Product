@@ -568,7 +568,7 @@ dikhati (status WhatsApp se).
 - **Asli source:** Vercel project `trends-younique` isi repo ke delete hue branch
   `arena/e13f4af5-manoj-product` ke commit `7b164b36` ("Round 35b") se deployed tha.
   Vahan `site.ts` = `TRENDS YOUNIQUE`, owner ka `trends-younique-logo-original.png`,
-  Diwali 75% banners, `care@trendsyounique.com`, phone `7740992663`, custom-domain CORS.
+  Diwali 75% banners, `care@trendsyounique.com`, phone `unset`, custom-domain CORS.
 - **Fix:** us commit ki poori 775-file tree current branch par restore ki; `CNAME`,
   custom-domain `pages.yml`, `dist/CNAME` copy, campaign env, `render.yaml` branch `main`,
   stale brand strings, docs aur tests update kiye.

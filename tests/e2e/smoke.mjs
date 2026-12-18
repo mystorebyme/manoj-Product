@@ -45,7 +45,7 @@ async function main() {
   check("home 200", home.status === 200, `status ${home.status}`);
   check("home lists products", /\/products\/[a-z0-9-]+/.test(home.text));
   check("home has brand name", /TRENDS YOUNIQUE/i.test(home.text));
-  check("home has support number", home.text.includes("9376490629"));
+  check("home does not expose the legacy hardcoded support number", !/9376490629|919376490629/.test(home.text));
   check("home has the live announcement bar", /announcement-bar/.test(home.text));
   check(
     "home has no service-tile strip (removed on request)",

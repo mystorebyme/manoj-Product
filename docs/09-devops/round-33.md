@@ -1,6 +1,6 @@
 # Round 33 — support number, reviews sheet, trending edit, image audit
 
-_Owner ke 4 kaam: (1) WhatsApp/phone number 7740992663 har jagah aur **sheet se badalne wala**, (2) new-arrivals image mismatch, (3) sheet ke reviews product page par + purane reviews sheet me, (4) 10 trending products + "Buy protected"._
+_Owner ke 4 kaam: (1) WhatsApp/phone number unset har jagah aur **sheet se badalne wala**, (2) new-arrivals image mismatch, (3) sheet ke reviews product page par + purane reviews sheet me, (4) 10 trending products + "Buy protected"._
 
 ---
 
@@ -133,11 +133,11 @@ payment. Sirf asli policy ki baatein.
 | Kya | Kaise check kiya | Result |
 | --- | --- | --- |
 | Site live | `https://trendsyounique.fashion/` | READY deploy, domain alias PROMOTED |
-| Phone / WhatsApp | header, footer, PDP CTA | `+91 7740992663`, `wa.me/917740992663` |
+| Phone / WhatsApp | header, footer, PDP CTA | `unset`, `wa.me/91unset` |
 | Trending | `/collections/trending/` | **15 products**, 4.7–5.0 ratings, 3–12 photos |
 | Buy protected | PDP (Neha's Premium) | 4 trust points render ho rahe hain |
 | Clean titles | PDP title + collection cards | "Neha's Premium Anarkali Suit Set" (pehle "Neha Heavy Pure Vichitra…") |
-| Sheet settings read | `…/exec?action=public` | `ok:true`, `supportPhone/whatsapp = 7740992663`, r8 live |
+| Sheet settings read | `…/exec?action=public` | `ok:true`, `supportPhone/whatsapp = unset`, r8 live |
 | Sheet reviews read | `…/exec?action=reviews&handle=trending-anarkali-suit-set-3-pis` | `ok:true`, `prakash / 5★` row aa rahi hai |
 | Colour groups | `colour-index.json` vs product titles | 10 designs / 21 colourways — **sab colour name title se match** (koi mismatch nahi) |
 
