@@ -57,12 +57,17 @@ export function normaliseSheetSettings(payload: unknown): SheetSettings | null {
     (root.data as Record<string, unknown> | undefined) ??
     root;
 
+  const channelText = (value: unknown, max = 16): string | undefined => {
+    if (typeof value !== "string") return undefined;
+    return value.replace(/\s+/g, " ").trim().slice(0, max);
+  };
   const settings: SheetSettings = {
     announcement: text(source.announcement ?? source.Announcement, 180),
     instagramUrl: text(source.instagramUrl ?? source.instagram_url, 240),
-    supportPhone: text(source.supportPhone ?? source.support_phone ?? source.phone, 16),
+    // Preserve explicitly blank sheet cells so they can clear old values in DB/API caches.
+    supportPhone: channelText(source.supportPhone ?? source.support_phone ?? source.phone),
     supportEmail: text(source.supportEmail ?? source.support_email ?? source.email, 120),
-    whatsapp: text(source.whatsapp ?? source.whatsapp_number, 16),
+    whatsapp: channelText(source.whatsapp ?? source.whatsapp_number),
     upiId: text(source.upiId ?? source.upi_id ?? source.upi, 80),
     upiName: text(source.upiName ?? source.upi_name ?? source.payee_name, 80),
     gstin: text(source.gstin ?? source.GSTIN, 20),

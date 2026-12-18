@@ -29,10 +29,12 @@ export function SupportWhatsAppLink({
   className?: string;
 }) {
   const { whatsapp } = useStoreSettings();
+  const number = whatsappDigits(whatsapp);
+  if (!number) return null;
   const suffix = message ? `?text=${encodeURIComponent(message)}` : "";
   return (
     <a
-      href={`https://wa.me/${whatsappDigits(whatsapp)}${suffix}`}
+      href={`https://wa.me/${number}${suffix}`}
       target="_blank"
       rel="noreferrer"
       className={className}

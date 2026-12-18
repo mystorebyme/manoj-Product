@@ -4,8 +4,8 @@
  * Policy pages aur static content me number/email **hardcode nahi** hote.
  * Text me token likha jaata hai aur render ke waqt live settings se bharte hain:
  *
- *   {{whatsapp}}  → 77409 92663      (Google Sheet Settings → whatsapp)
- *   {{phone}}     → +91 77409 92663  (Settings → support_phone)
+ *   {{whatsapp}}  → configured value (Google Sheet Settings → whatsapp)
+ *   {{phone}}     → configured value (Settings → support_phone)
  *   {{email}}     → care@trendsyounique.com
  *
  * Isliye owner sheet me number badalte hi policy pages par bhi naya number

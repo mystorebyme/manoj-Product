@@ -13,7 +13,7 @@ import { BestSellersRail } from "@/components/best-sellers-rail";
 import { imageUrl } from "@/lib/format";
 import { heroBanners, siteConfig } from "@/config/site";
 import { activeCampaign } from "@/lib/campaign";
-import { whatsappLink, whatsappNumber } from "@/lib/whatsapp";
+import { SupportWhatsAppLink } from "@/components/support-text";
 import { SafeImage } from "@/components/safe-image";
 
 /** Home ke rails har 10 minute me badalte hain — page bhi utni hi der me refresh hota hai */
@@ -180,17 +180,11 @@ export default async function HomePage() {
                   <Link href={HERO_HREF} className="btn-primary w-full justify-center sm:w-auto">
                     Shop new arrivals
                   </Link>
-                  <a
-                    href={whatsappLink(
-                      `Hi ${siteConfig.name}, I'd like help choosing an outfit. Please share your latest designs.`,
-                      whatsappNumber(),
-                    )}
-                    target="_blank"
-                    rel="noreferrer"
+                  <SupportWhatsAppLink
+                    message={`Hi ${siteConfig.name}, I'd like help choosing an outfit. Please share your latest designs.`}
+                    label="Order on WhatsApp"
                     className="inline-flex w-full items-center justify-center gap-2 border border-white/70 px-7 py-[0.9rem] text-[11px] font-semibold tracking-[.18em] text-white uppercase transition hover:border-[#e6cb98] hover:text-[#e6cb98] sm:w-auto"
-                  >
-                    Order on WhatsApp
-                  </a>
+                  />
                 </div>
                 <p className="mt-4 text-[10.5px] tracking-[.16em] text-[#e7d9c6] uppercase">
                   Free shipping · 7-day issue window for damaged or incorrect items · WhatsApp help
@@ -270,18 +264,11 @@ export default async function HomePage() {
             yahi number.
           </p>
           <div className="mt-6 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
-            <a
-              href={whatsappLink(
-                `Hi ${siteConfig.name}, I need help with size / delivery.`,
-                whatsappNumber(),
-              )}
-              target="_blank"
-              rel="noreferrer"
+            <SupportWhatsAppLink
+              message={`Hi ${siteConfig.name}, I need help with size / delivery.`}
+              label="Chat on WhatsApp"
               className="btn-whatsapp w-full justify-center sm:w-auto"
-              data-testid="home-whatsapp"
-            >
-              Chat on WhatsApp
-            </a>
+            />
             <Link
               href="/collections"
               className="inline-flex w-full items-center justify-center border border-white/60 px-7 py-[0.9rem] text-[11px] font-semibold tracking-[.18em] text-white uppercase transition hover:border-[#d9bb84] hover:text-[#d9bb84] sm:w-auto"
