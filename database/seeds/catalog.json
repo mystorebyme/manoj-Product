@@ -5,7 +5,7 @@
   "cdn": "https://cdn.shopify.com/s/files/1/0738/8345/1696/",
   "currency": "INR",
   "moneyUnit": "paise",
-  "builtAt": "2026-12-18T17:08:37.011Z",
+  "builtAt": "2026-12-18T23:47:52.821Z",
   "snapshotAt": "2026-10-24T06:51:35.543Z",
   "productCount": 440,
   "liveProductCount": 287,
@@ -58,7 +58,7 @@
   {
    "handle": "trending",
    "title": "Trending",
-   "subtitle": "A curated selection from the collection",
+   "subtitle": "Top view in this week",
    "image": "https://cdn.shopify.com/s/files/1/0738/8345/1696/files/312751141_626486779205170_5599680611515396374_n.jpg",
    "sortOrder": 6,
    "productCount": 4
