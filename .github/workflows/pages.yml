@@ -60,9 +60,6 @@ jobs:
           NEXT_PUBLIC_LIVE_STORE_URL: ${{ vars.STORE_API_URL || 'https://trends-younique-storefront.onrender.com' }}
           # Preview ka canonical / OG / sitemap / robots project-page URL par
           NEXT_PUBLIC_SITE_URL: ${{ steps.site.outputs.site_url }}
-          NEXT_PUBLIC_CAMPAIGN_ID: diwali-2026
-          NEXT_PUBLIC_CAMPAIGN_START: 2026-10-24T00:00:00+05:30
-          NEXT_PUBLIC_CAMPAIGN_END: 2026-11-30T23:59:59+05:30
           NEXT_PUBLIC_GSC_VERIFICATION: hFaqyp-9LdUXSKPA9RF011TkO2m_-7AUMasXqm_0dGI
         run: node scripts/pages/build-preview.mjs
 
