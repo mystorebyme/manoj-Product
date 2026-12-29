@@ -4,7 +4,7 @@
   "catalog: 288 product ids, 790 titles, 2855 product images (new sync)",
   "products-with-reviews: 298",
   "probed-endpoints: 18",
-  "photo-reviews: 151",
+  "photo-reviews: 153",
   "aggregates: 146"
  ],
  "probes": [
@@ -18,7 +18,7 @@
   "/apps/trustoo/api/v1/reviews/add_review_via_shopify → 500 https://www.likshaclothing.com/apps/trustoo/ap",
   "/apps/trustoo/api/v1/reviews/collect_event → 500 https://www.likshaclothing.com/apps/trustoo/ap"
  ],
- "at": "2026-12-28T00:28:16.136Z",
+ "at": "2026-12-29T03:21:32.707Z",
  "endpointNames": [
   "collect",
   "get_product_list",
@@ -61,6 +61,6 @@
   "instagram_media"
  ],
  "reviewedProducts": 146,
- "total": 1676,
+ "total": 1678,
  "aggregates": 146
 }
